@@ -1,0 +1,35 @@
+---
+description: Domo Custom App (HSS) — desarrollo local con ryuu CLI
+globs: HSS-Custom-App/**/*
+alwaysApply: false
+---
+
+# Domo Custom App — HSS Staffing
+
+- Instancia: `hssstaffing.domo.com`
+- Código de la app: carpeta `HSS-Custom-App/`
+- CLI: `domo` (paquete npm global `ryuu`)
+
+## Comandos (ejecutar desde `HSS-Custom-App/`)
+
+- `domo dev` — preview local con datos de Domo
+- `domo publish` — subir cambios a la instancia
+- `domo ls` — listar diseños del usuario
+- `domo login -i hssstaffing.domo.com` — si expira la sesión
+
+## Datasets
+
+Definir en `manifest.json` → `mapping` (alias + datasetId). Luego en JS:
+
+```js
+domo.get('/data/v1/aliasDelDataset', { limit: 1000 }).then(rows => { ... });
+```
+
+Tras cambiar `mapping`, volver a `domo publish`. En `domo dev`, los alias del manifest deben coincidir.
+
+## Archivos de la app
+
+- `index.html`, `app.js`, `app.css`, `manifest.json`, `thumbnail.png`
+- SDK en runtime: `https://unpkg.com/ryuu.js` (domo.js)
+
+No commitear `.env` ni tokens. Ver `.env.example` en la raíz del repo.

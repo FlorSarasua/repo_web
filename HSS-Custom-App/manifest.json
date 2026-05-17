@@ -1,0 +1,11 @@
+{
+  "name": "HSS Custom App",
+  "version": "1.0.0",
+  "size": {
+    "width": 1,
+    "height": 1
+  },
+  "fileName": "manifest.json",
+  "datasetsMapping": [],
+  "id": "f47e6af5-00eb-44cd-88b1-24ad69eaed55"
+}
